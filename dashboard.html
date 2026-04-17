@@ -1,0 +1,89 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Adoption Monitoring Dashboard</title>
+    <link rel="stylesheet" href="css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📊 Consoft ERP Dashboard</div>
+        <div class="nav-links">
+            <a href="dashboard.html" class="active">Dashboard</a>
+            <a href="training.html">Training</a>
+            <a href="challenge.html">Challenge</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>User Adoption Monitoring Dashboard</h1>
+        
+        <div class="metrics-grid">
+            <div class="metric-card">
+                <h3>Total Active Users</h3>
+                <p class="metric-value" id="activeUsers">0</p>
+                <small>Last 24 hours</small>
+            </div>
+            <div class="metric-card">
+                <h3>Overall Adoption Rate</h3>
+                <p class="metric-value" id="adoptionRate">0%</p>
+                <small>System utilization</small>
+            </div>
+            <div class="metric-card">
+                <h3>Training Completion</h3>
+                <p class="metric-value" id="trainingCompletion">0%</p>
+                <small>Module completion rate</small>
+            </div>
+            <div class="metric-card">
+                <h3>Avg Challenge Score</h3>
+                <p class="metric-value" id="avgScore">0/100</p>
+                <small>User performance</small>
+            </div>
+        </div>
+
+        <div class="charts-grid">
+            <div class="chart-container">
+                <h3>Daily Login Frequency</h3>
+                <canvas id="loginChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Module Engagement</h3>
+                <canvas id="moduleChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Department Adoption %</h3>
+                <canvas id="departmentChart"></canvas>
+            </div>
+            <div class="chart-container">
+                <h3>Training Progress</h3>
+                <canvas id="progressChart"></canvas>
+            </div>
+        </div>
+
+        <div class="data-table">
+            <h3>User Activity Log</h3>
+            <table>
+                <thead>
+                    <tr>
+                        <th>User</th>
+                        <th>Last Login</th>
+                        <th>Modules Completed</th>
+                        <th>Challenge Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody id="activityTable">
+                    <tr>
+                        <td colspan="5" style="text-align: center;">Loading data...</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+
+    <script src="js/dashboard.js"></script>
+</body>
+</html>

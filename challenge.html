@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ERP Challenge - Training & Scoring</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">🎯 ERP Challenge</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="training.html">Training</a>
+            <a href="challenge.html" class="active">Challenge</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>ERP Proficiency Challenge</h1>
+        <p class="subtitle">Test your knowledge and earn points!</p>
+
+        <div id="challengeStart" class="challenge-section">
+            <div class="challenge-info">
+                <h2>Welcome to the Challenge</h2>
+                <p>This interactive challenge tests your proficiency with the Consoft ERP system.</p>
+                <ul class="challenge-rules">
+                    <li>✓ 10 questions total</li>
+                    <li>✓ Multiple choice format</li>
+                    <li>✓ Each correct answer = 10 points</li>
+                    <li>✓ Your score will be recorded</li>
+                </ul>
+                <button class="btn-primary" onclick="startChallenge()">Start Challenge</button>
+            </div>
+        </div>
+
+        <div id="challengeQuiz" class="challenge-section" style="display:none;">
+            <div class="quiz-header">
+                <h2>Question <span id="questionNum">1</span>/10</h2>
+                <div class="score-display">Score: <span id="currentScore">0</span>/100</div>
+            </div>
+
+            <div class="progress-bar">
+                <div class="progress" id="quizProgress" style="width: 10%"></div>
+            </div>
+
+            <div class="quiz-content">
+                <h3 id="questionText"></h3>
+                <div class="options" id="optionsContainer"></div>
+            </div>
+
+            <div class="quiz-actions">
+                <button class="btn-secondary" onclick="previousQuestion()" id="prevBtn" style="display:none;">← Previous</button>
+                <button class="btn-primary" onclick="nextQuestion()" id="nextBtn">Next →</button>
+            </div>
+        </div>
+
+        <div id="challengeResults" class="challenge-section" style="display:none;">
+            <div class="results-card">
+                <h2>🎉 Challenge Complete!</h2>
+                <div class="final-score">
+                    <p class="score-number" id="finalScore">0</p>
+                    <p class="score-label">/100</p>
+                </div>
+                
+                <div class="result-feedback" id="resultFeedback"></div>
+                
+                <div class="performance-summary">
+                    <h3>Your Performance</h3>
+                    <p>Correct Answers: <strong id="correctCount">0</strong>/10</p>
+                    <p>Accuracy: <strong id="accuracy">0</strong>%</p>
+                </div>
+
+                <div class="leaderboard-preview">
+                    <h3>Top Performers</h3>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Rank</th>
+                                <th>User</th>
+                                <th>Score</th>
+                            </tr>
+                        </thead>
+                        <tbody id="leaderboardTable">
+                            <tr><td colspan="3">Loading...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+
+                <div class="action-buttons">
+                    <button class="btn-primary" onclick="retakeChallenge()">Retake Challenge</button>
+                    <button class="btn-secondary" onclick="goToTraining()">Back to Training</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/challenge.js"></script>
+</body>
+</html>

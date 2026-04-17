@@ -1,0 +1,102 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role-Based Training Modules</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+    <nav class="navbar">
+        <div class="nav-brand">📚 Training Modules</div>
+        <div class="nav-links">
+            <a href="dashboard.html">Dashboard</a>
+            <a href="training.html" class="active">Training</a>
+            <a href="challenge.html">Challenge</a>
+            <a href="#" onclick="logout()">Logout</a>
+        </div>
+    </nav>
+
+    <div class="container">
+        <h1>Role-Based Training & Micro-Learning</h1>
+        
+        <div class="role-selector">
+            <h2>Select Your Role</h2>
+            <div class="roles-grid">
+                <div class="role-card" onclick="loadModule('finance')">
+                    <h3>💰 Finance</h3>
+                    <p>Accounts, Payables, Receivables</p>
+                </div>
+                <div class="role-card" onclick="loadModule('warehouse')">
+                    <h3>📦 Warehouse</h3>
+                    <p>Inventory, Stock, Orders</p>
+                </div>
+                <div class="role-card" onclick="loadModule('hr')">
+                    <h3>👥 Human Resources</h3>
+                    <p>Payroll, Leave, Recruitment</p>
+                </div>
+                <div class="role-card" onclick="loadModule('sales')">
+                    <h3>📈 Sales</h3>
+                    <p>Customers, Orders, Invoices</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="trainingContent" class="training-content" style="display:none;">
+            <button onclick="goBack()" class="btn-back">← Back to Roles</button>
+            
+            <div class="module-header">
+                <h2 id="moduleName"></h2>
+                <div class="progress-bar">
+                    <div class="progress" id="moduleProgress" style="width: 0%"></div>
+                </div>
+                <p id="progressText">0% Complete</p>
+            </div>
+
+            <div class="modules-list">
+                <div class="module-item">
+                    <input type="radio" name="module" value="1" onchange="startModule(1)">
+                    <label><strong>Module 1:</strong> System Navigation & Dashboard</label>
+                    <span class="duration">⏱️ 15 min</span>
+                </div>
+                <div class="module-item">
+                    <input type="radio" name="module" value="2" onchange="startModule(2)">
+                    <label><strong>Module 2:</strong> Data Entry & Forms</label>
+                    <span class="duration">⏱️ 20 min</span>
+                </div>
+                <div class="module-item">
+                    <input type="radio" name="module" value="3" onchange="startModule(3)">
+                    <label><strong>Module 3:</strong> Reports & Analytics</label>
+                    <span class="duration">⏱️ 18 min</span>
+                </div>
+                <div class="module-item">
+                    <input type="radio" name="module" value="4" onchange="startModule(4)">
+                    <label><strong>Module 4:</strong> Advanced Features</label>
+                    <span class="duration">⏱️ 25 min</span>
+                </div>
+            </div>
+
+            <div id="videoContent" class="video-content" style="display:none;">
+                <div class="video-player">
+                    <div class="placeholder">
+                        <p>📹 Video Training Content</p>
+                        <p>Module: <span id="videoTitle"></span></p>
+                        <button class="btn-complete" onclick="completeModule()">Mark as Complete ✓</button>
+                    </div>
+                </div>
+                
+                <div class="module-notes">
+                    <h3>Key Points</h3>
+                    <ul id="keyPoints">
+                        <li>Learn system basics</li>
+                        <li>Complete practice exercises</li>
+                        <li>Test your knowledge</li>
+                    </ul>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/training.js"></script>
+</body>
+</html>
